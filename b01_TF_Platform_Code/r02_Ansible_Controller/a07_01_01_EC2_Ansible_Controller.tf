@@ -1,9 +1,9 @@
 # AWS EC2 Instance Terraform Module
 # bastion Host - Ec2 Instance that will be created in VPC Public Subnet
 module "ec2_ansible" {
-  
-  depends_on = [ 
-    data.terraform_remote_state.vpc 
+
+  depends_on = [
+    data.terraform_remote_state.vpc
   ]
 
   source        = "terraform-aws-modules/ec2-instance/aws"
@@ -12,7 +12,7 @@ module "ec2_ansible" {
   ami           = data.aws_ami.rhel9.id
   instance_type = var.instance_type
   key_name      = var.instance_keypair
-  monitoring    = true
+  monitoring    = local.true_value
 
   subnet_id = data.terraform_remote_state.vpc.outputs.public_subnet_ids[0]
 
