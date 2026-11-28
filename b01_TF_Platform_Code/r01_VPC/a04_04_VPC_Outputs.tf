@@ -4,6 +4,10 @@ output "vpc_id" {
   description = "VPC ID"
   value       = module.genesis_vpc.vpc_id
 }
+output "vpc_name" {
+  description = "VPC ID"
+  value       = "${local.name}-${var.vpc_name}"
+}
 # VPC CIDR Block
 output "vpc_cidr_blocks" {
   description = "VPC CIDR Blocks"

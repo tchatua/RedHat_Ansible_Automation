@@ -1,4 +1,4 @@
-# ##############################################################################################################
+# ########################################################################################
 # Terraform Block
 terraform {
   required_version = "~> 1.14" # trerraform --version
@@ -20,13 +20,7 @@ terraform {
     region = "us-east-2"                       # AWS region where the S3 bucket is hosted
 
     # For State Locking
-    dynamodb_table = "dev_project1_vpc"
+    # dynamodb_table = "dev_project1_vpc"
+    use_lockfile = true
   }
-}
-
-# ##############################################################################################################
-# AWS Provider
-provider "aws" {
-  profile = "default" # AWS Credentials Profile configured on your local desktop terminal  $HOME/.aws/credentials
-  region  = local.aws_region.region
 }
