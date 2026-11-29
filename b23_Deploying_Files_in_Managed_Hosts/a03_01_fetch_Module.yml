@@ -1,0 +1,12 @@
+# sudo ansible-playbook -i a00_Inventory.ini a03_fetch_Module.yml
+---
+- name: Deploying Files To Managed Hosts
+  hosts: dev        # run on all servers in the dev group
+  become: true      # escalate to root
+  gather_facts: yes # collect system facts (OS, memory, mounts, etc.)
+
+  tasks:
+    - name: Copy or fectch file from client
+      ansible.builtin.fetch:
+        src:  "/tmp/a01_Create_File_and_Set_Module.yml" # Remote host
+        dest: "/home/{{ ansible_user }}/a01_Create_File_and_Set_Module.yml" # My Ansible Server
