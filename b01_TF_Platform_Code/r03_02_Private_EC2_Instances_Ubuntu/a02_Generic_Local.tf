@@ -11,4 +11,6 @@ locals {
     profile = var.profile
     region  = var.location
   }
+  true_value  = true
+  false_value = false
 }

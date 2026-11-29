@@ -19,7 +19,7 @@ module "ec2_private" {
   ami           = data.aws_ami.ubuntu_awx.id
   instance_type = var.instance_type
   key_name      = var.instance_keypair
-  monitoring    = true
+  monitoring    = local.true_value
 
   for_each  = toset(["0", "1"])
   subnet_id = element(data.terraform_remote_state.vpc.outputs.private_subnet_ids, tonumber(each.key))

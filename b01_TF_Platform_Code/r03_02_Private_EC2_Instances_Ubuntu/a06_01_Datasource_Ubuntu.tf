@@ -21,7 +21,7 @@
 */
 
 data "aws_ami" "ubuntu_awx" {
-  most_recent = true
+  most_recent = local.true_value
   owners      = ["099720109477"] # Canonical official
 
   filter {
