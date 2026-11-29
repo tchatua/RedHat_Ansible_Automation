@@ -1,4 +1,3 @@
 #! /bin/bash
 
-sudo hostnamectl set-hostname appserver
-
+sudo hostnamectl set-hostname redhatappserver

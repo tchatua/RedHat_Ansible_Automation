@@ -15,7 +15,7 @@
 */
 
 data "aws_ami" "amzlinux2023" {
-  most_recent = true
+  most_recent = local.true_value
   owners      = ["amazon"]
 
   filter {

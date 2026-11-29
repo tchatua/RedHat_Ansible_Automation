@@ -1,24 +1,24 @@
 # AWS EC2 Instance Terraform Module
 # bastion Host - Ec2 Instance that will be created in VPC Public Subnet
 module "ec2_private" {
-  
-  depends_on = [ 
-    data.terraform_remote_state.vpc 
+
+  depends_on = [
+    data.terraform_remote_state.vpc
   ]
 
-  source        = "terraform-aws-modules/ec2-instance/aws"
-  version       = "6.1.5"
+  source  = "terraform-aws-modules/ec2-instance/aws"
+  version = "6.1.5"
 
   # # Create 2 EC2 instances
   # count         = 2
-  
+
 
   # Auto‑naming with count.index
   name          = "${var.buisness_division}-${var.environment}-RedHat-App-Server-${each.key}"
   ami           = data.aws_ami.amzlinux2023.id
   instance_type = var.instance_type
   key_name      = var.instance_keypair
-  monitoring    = true
+  monitoring    = local.true_value
 
   for_each  = toset(["0", "1"])
   subnet_id = element(data.terraform_remote_state.vpc.outputs.private_subnet_ids, tonumber(each.key))
