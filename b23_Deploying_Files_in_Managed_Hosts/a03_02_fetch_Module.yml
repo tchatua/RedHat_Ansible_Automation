@@ -1,0 +1,39 @@
+---
+# Fetching Files From Managed Hosts
+# Retrieves a file from all managed hosts and stores it locally
+# on the Ansible Control Node using the hostname as the filename.
+
+- name: Deploying Files To Managed Hosts
+  hosts: dev        # run on all servers in the dev group
+  become: true      # escalate to root
+  gather_facts: yes # collect system facts (OS, memory, mounts, etc.)
+
+  tasks:
+    # Retrieve a file from each managed host
+    # and save it on the Ansible Control Node
+    - name: Fetch file
+      ansible.builtin.fetch:
+        src: /tmp/a01_Create_File_and_Set_Module.yml # Source file located on the managed host
+        dest: "{{ lookup('env', 'HOME') }}/{{ inventory_hostname }}.yml" # Destination path on the Ansible Control Node
+          #
+          # lookup('env','HOME')
+          # Returns the HOME directory of the user running ansible-playbook
+          #
+          # inventory_hostname
+          # Returns the current host name from the inventory
+          #
+          # Example results:
+          #   /home/ec2-user/redhatansibleclient0.yml
+          #   /home/ec2-user/redhatansibleclient1.yml
+          #   /home/ec2-user/ubuntuansibleclient0.yml
+          #   /home/ec2-user/ubuntuansibleclient1.yml
+        flat: true
+          # Store the file directly using the specified filename.
+          # Without flat: true, Ansible would create host-specific
+          # directory structures under the destination path.
+
+    # /home/ec2-user/
+    # ├── redhatansibleclient0.yml
+    # ├── redhatansibleclient1.yml
+    # ├── ubuntuansibleclient0.yml
+    # └── ubuntuansibleclient1.yml
