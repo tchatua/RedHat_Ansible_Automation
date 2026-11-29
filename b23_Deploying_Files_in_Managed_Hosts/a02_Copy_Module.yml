@@ -7,6 +7,6 @@
   tasks:
     - name: Copy file
       ansible.builtin.copy:
-        src:  /home/ec2-user/a16_Deploying_Files/f01_New_File
-        dest: /tmp/f01_New_File
-        force: no
+        src:  /home/ec2-user/b23_Deploying_Files/a01_Create_File_and_Set_Module.yml
+        dest: /tmp/a01_Create_File_and_Set_Module.yml
+        force: no #  Ansible only copies the file if it does not already exist.

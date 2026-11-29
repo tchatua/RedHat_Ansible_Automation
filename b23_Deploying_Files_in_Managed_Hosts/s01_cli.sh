@@ -3,9 +3,9 @@
   hosts: dev        # run on all servers in the dev group
   become: true      # escalate to root
   gather_facts: yes # collect system facts (OS, memory, mounts, etc.)
-
   tasks:
-    - name: Copy file from client
+    - name: Fetch file
       ansible.builtin.fetch:
-        src:  "/home/ubuntu/ansibel_file_client.txt"
-        dest: "/home/ec2-user/a16_Deploying_Files/ansibel_file_client.txt"
+        src: /tmp/a01_Create_File_and_Set_Module.yml
+        dest: "{{ lookup('env', 'HOME') }}/{{ inventory_hostname }}.yml"
+        flat: true
