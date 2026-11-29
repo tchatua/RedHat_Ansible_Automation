@@ -1,0 +1,26 @@
+---
+# Title: Create and Deploy config.yml File to Managed Hosts
+#
+# Description:
+# This playbook deploys a config.yml file to all hosts in the dev inventory
+# group. It uses the ansible.builtin.copy module to create the file, populate
+# it with predefined YAML content, and enforce the correct ownership and
+# permissions. The file is created in the home directory of the connected user,
+# owned by that user and group, with 0640 permissions to provide read/write
+# access for the owner, read-only access for the group, and no access for
+# others.
+
+- name: Create config.yml on remote hosts
+  hosts: dev
+  become: true
+
+  tasks:
+    - name: Create config.yml with content
+      ansible.builtin.copy:
+        dest: "/home/{{ ansible_user }}/config.yml"
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: "0640"
+        content: |
+          ---
+          # here is a created file
