@@ -1,13 +1,20 @@
+
 ---
+# Playbook: Deploying Files To Managed Hosts
+# Purpose:
+# This playbook ensures that a specific line is present
+# in a file on all managed hosts in the "dev" inventory group.
+
 - name: Deploying Files To Managed Hosts
   hosts: dev        # run on all servers in the dev group
   become: true      # escalate to root
   gather_facts: yes # collect system facts (OS, memory, mounts, etc.)
 
   tasks:
-    - name: Add a line to a file
+    - name: Add a line to a file # Ensure a specific line exists in the target file
       ansible.builtin.lineinfile:
-        path: /home/ubuntu/f01_New_File
-        line: "line 02  added to my file"
-        state: present
+        path: "/home/{{ ansible_user }}/f01_New_File" # Path to the target file
+        line: "line 02  added to my file" # Line to be added if it does not already exist
+        state: present  # Ensure the line is present in the file
+                        # This makes the task idempotent (no duplicate lines)
 
