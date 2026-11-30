@@ -55,15 +55,9 @@ redhatansibleclient0 | CHANGED | rc=0 >>
 -rw-r-----. 1 ec2-user ec2-user 373 Nov 29 19:27 /home/ec2-user/f01_New_File
 
 
-
+ansible-playbook -i a00_Inventory.ini a08_Guided_Playbook.yml
 ansible all -i a00_Inventory.ini -m shell -a "ls -Z /home/{{ ansible_user }}/a00_Inventory.ini"
-
-
-    cloud_init_log_file: /var/log/cloud-init.log # /var/log/auth.log
-    cloud_init_log_dest: secure_backups
-    # file_to_copy: /home/ec2-user/a16_Deploying_Files/a00_Inventory.ini # Full path
-    file_to_copy: a00_Inventory.ini  # Relative path
-    copying_file_dest: "/home/{{ ansible_user }}/{{ file_to_copy }}"
+ansible all -i a00_Inventory.ini -m shell -a "ls -lrZ /home/{{ ansible_user }}/a00_Inventory.ini"
 
 
 
