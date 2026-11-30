@@ -1,0 +1,35 @@
+h: modules-final/config-ssh-authkey-fingerprints: SUCCESS: config-ssh-authkey-fingerprints previously ran
+2026-11-29 23:06:58,043 - modules.py[DEBUG]: Running module keys-to-console (<module 'cloudinit.config.cc_keys_to_console' from '/usr/lib/python3.9/site-packages/cloudinit/config/cc_keys_to_console.py'>) with frequency once-per-instance
+2026-11-29 23:06:58,043 - handlers.py[DEBUG]: start: modules-final/config-keys-to-console: running config-keys-to-console with frequency once-per-instance
+2026-11-29 23:06:58,043 - helpers.py[DEBUG]: config-keys-to-console already ran (freq=once-per-instance)
+2026-11-29 23:06:58,043 - handlers.py[DEBUG]: finish: modules-final/config-keys-to-console: SUCCESS: config-keys-to-console previously ran
+2026-11-29 23:06:58,043 - modules.py[DEBUG]: Running module install-hotplug (<module 'cloudinit.config.cc_install_hotplug' from '/usr/lib/python3.9/site-packages/cloudinit/config/cc_install_hotplug.py'>) with frequency once-per-instance
+2026-11-29 23:06:58,043 - handlers.py[DEBUG]: start: modules-final/config-install-hotplug: running config-install-hotplug with frequency once-per-instance
+2026-11-29 23:06:58,043 - helpers.py[DEBUG]: config-install-hotplug already ran (freq=once-per-instance)
+2026-11-29 23:06:58,043 - handlers.py[DEBUG]: finish: modules-final/config-install-hotplug: SUCCESS: config-install-hotplug previously ran
+2026-11-29 23:06:58,043 - modules.py[DEBUG]: Running module phone-home (<module 'cloudinit.config.cc_phone_home' from '/usr/lib/python3.9/site-packages/cloudinit/config/cc_phone_home.py'>) with frequency once-per-instance
+2026-11-29 23:06:58,043 - handlers.py[DEBUG]: start: modules-final/config-phone-home: running config-phone-home with frequency once-per-instance
+2026-11-29 23:06:58,043 - helpers.py[DEBUG]: config-phone-home already ran (freq=once-per-instance)
+2026-11-29 23:06:58,043 - handlers.py[DEBUG]: finish: modules-final/config-phone-home: SUCCESS: config-phone-home previously ran
+2026-11-29 23:06:58,043 - modules.py[DEBUG]: Running module final-message (<module 'cloudinit.config.cc_final_message' from '/usr/lib/python3.9/site-packages/cloudinit/config/cc_final_message.py'>) with frequency always
+2026-11-29 23:06:58,043 - handlers.py[DEBUG]: start: modules-final/config-final-message: running config-final-message with frequency always
+2026-11-29 23:06:58,044 - helpers.py[DEBUG]: Running config-final-message using lock (<cloudinit.helpers.DummyLock object at 0x7ff81f906ac0>)
+2026-11-29 23:06:58,044 - util.py[DEBUG]: Reading from /proc/uptime (quiet=False)
+2026-11-29 23:06:58,044 - util.py[DEBUG]: Read 10 bytes from /proc/uptime
+2026-11-29 23:06:58,048 - util.py[DEBUG]: Cloud-init v. 22.2.2 finished at Sun, 29 Nov 2026 23:06:58 +0000. Datasource DataSourceEc2.  Up 5.79 seconds
+2026-11-29 23:06:58,048 - util.py[DEBUG]: Writing to /var/lib/cloud/instance/boot-finished - wb: [644] 51 bytes
+2026-11-29 23:06:58,053 - util.py[DEBUG]: Restoring selinux mode for /var/lib/cloud/instances/i-02cc8c4547046cc5c/boot-finished (recursive=False)
+2026-11-29 23:06:58,055 - util.py[DEBUG]: Restoring selinux mode for /var/lib/cloud/instances/i-02cc8c4547046cc5c/boot-finished (recursive=False)
+2026-11-29 23:06:58,055 - handlers.py[DEBUG]: finish: modules-final/config-final-message: SUCCESS: config-final-message ran successfully
+2026-11-29 23:06:58,055 - modules.py[DEBUG]: Running module power-state-change (<module 'cloudinit.config.cc_power_state_change' from '/usr/lib/python3.9/site-packages/cloudinit/config/cc_power_state_change.py'>) with frequency once-per-instance
+2026-11-29 23:06:58,055 - handlers.py[DEBUG]: start: modules-final/config-power-state-change: running config-power-state-change with frequency once-per-instance
+2026-11-29 23:06:58,056 - helpers.py[DEBUG]: config-power-state-change already ran (freq=once-per-instance)
+2026-11-29 23:06:58,056 - handlers.py[DEBUG]: finish: modules-final/config-power-state-change: SUCCESS: config-power-state-change previously ran
+2026-11-29 23:06:58,056 - main.py[DEBUG]: Ran 20 modules with 0 failures
+2026-11-29 23:06:58,056 - atomic_helper.py[DEBUG]: Atomically writing to file /var/lib/cloud/data/status.json (via temporary file /var/lib/cloud/data/tmpgtxy4qta) - w: [644] 540 bytes/chars
+2026-11-29 23:06:58,056 - atomic_helper.py[DEBUG]: Atomically writing to file /var/lib/cloud/data/result.json (via temporary file /var/lib/cloud/data/tmp5hmnk95y) - w: [644] 64 bytes/chars
+2026-11-29 23:06:58,057 - util.py[DEBUG]: Creating symbolic link from '/run/cloud-init/result.json' => '../../var/lib/cloud/data/result.json'
+2026-11-29 23:06:58,057 - util.py[DEBUG]: Reading from /proc/uptime (quiet=False)
+2026-11-29 23:06:58,057 - util.py[DEBUG]: Read 10 bytes from /proc/uptime
+2026-11-29 23:06:58,057 - util.py[DEBUG]: cloud-init mode 'modules' took 0.134 seconds (0.14)
+2026-11-29 23:06:58,057 - handlers.py[DEBUG]: finish: modules-final: SUCCESS: running modules for final

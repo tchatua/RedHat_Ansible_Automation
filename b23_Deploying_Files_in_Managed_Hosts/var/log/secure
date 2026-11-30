@@ -1,0 +1,151 @@
+Nov 28 03:16:58 ip-10-0-1-51 polkitd[983]: Loading rules from directory /etc/polkit-1/rules.d
+Nov 28 03:16:58 ip-10-0-1-51 polkitd[983]: Loading rules from directory /usr/share/polkit-1/rules.d
+Nov 28 03:16:58 ip-10-0-1-51 polkitd[983]: Finished loading, compiling and executing 3 rules
+Nov 28 03:16:58 ip-10-0-1-51 polkitd[983]: Acquired the name org.freedesktop.PolicyKit1 on the system bus
+Nov 28 03:16:58 ip-10-0-1-51 useradd[1102]: new group: name=ec2-user, GID=1000
+Nov 28 03:16:58 ip-10-0-1-51 useradd[1102]: new user: name=ec2-user, UID=1000, GID=1000, home=/home/ec2-user, shell=/bin/bash, from=none
+Nov 28 03:16:58 ip-10-0-1-51 useradd[1102]: add 'ec2-user' to group 'adm'
+Nov 28 03:16:58 ip-10-0-1-51 useradd[1102]: add 'ec2-user' to group 'systemd-journal'
+Nov 28 03:16:58 ip-10-0-1-51 useradd[1102]: add 'ec2-user' to shadow group 'adm'
+Nov 28 03:16:58 ip-10-0-1-51 useradd[1102]: add 'ec2-user' to shadow group 'systemd-journal'
+Nov 28 03:16:59 ip-10-0-1-51 sshd[1121]: Server listening on 0.0.0.0 port 22.
+Nov 28 03:16:59 ip-10-0-1-51 sshd[1121]: Server listening on :: port 22.
+Nov 28 03:17:00 ip-10-0-1-51 sudo[1762]:    root : PWD=/ ; USER=root ; COMMAND=/bin/hostnamectl set-hostname ansiblecontroller
+Nov 28 03:17:01 ip-10-0-1-51 systemd[1796]: pam_unix(systemd-user:session): session opened for user root(uid=0) by root(uid=0)
+Nov 28 03:17:01 ip-10-0-1-51 sudo[1762]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=0)
+Nov 28 03:17:01 ip-10-0-1-51 sudo[1762]: pam_unix(sudo:session): session closed for user root
+Nov 28 03:17:01 ip-10-0-1-51 sudo[1879]:    root : PWD=/ ; USER=root ; COMMAND=/bin/dnf install -y ansible-core
+Nov 28 03:17:01 ip-10-0-1-51 sudo[1879]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=0)
+Nov 28 03:24:59 ip-10-0-1-51 sudo[1879]: pam_unix(sudo:session): session closed for user root
+Nov 28 03:25:00 ip-10-0-1-51 sudo[4804]:    root : PWD=/ ; USER=root ; COMMAND=/bin/dnf install python3-pip -y
+Nov 28 03:25:00 ip-10-0-1-51 sudo[4804]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=0)
+Nov 28 03:31:33 ip-10-0-1-51 sudo[4804]: pam_unix(sudo:session): session closed for user root
+Nov 28 03:31:36 ip-10-0-1-51 sshd-session[4815]: Accepted publickey for ec2-user from 138.89.63.208 port 63383 ssh2: RSA SHA256:tA8gMEKYRwNbmdNSGn/iRnEhf/8Si4FvkiP3rnPnogo
+Nov 28 03:31:36 ip-10-0-1-51 systemd[4841]: pam_unix(systemd-user:session): session opened for user ec2-user(uid=1000) by ec2-user(uid=0)
+Nov 28 03:31:36 ip-10-0-1-51 sshd-session[4815]: pam_unix(sshd:session): session opened for user ec2-user(uid=1000) by ec2-user(uid=0)
+Nov 28 03:32:35 ip-10-0-1-51 sudo[4898]: ec2-user : TTY=pts/0 ; PWD=/home/ec2-user ; USER=root ; COMMAND=/bin/dnf install -y ansible-core
+Nov 28 03:32:36 ip-10-0-1-51 sudo[4898]: pam_unix(sudo:session): session opened for user root(uid=0) by ec2-user(uid=1000)
+Nov 28 03:32:52 ip-10-0-1-51 sudo[4898]: pam_unix(sudo:session): session closed for user root
+Nov 28 03:32:52 ip-10-0-1-51 sudo[4904]: ec2-user : TTY=pts/0 ; PWD=/home/ec2-user ; USER=root ; COMMAND=/bin/dnf install python3-pip -y
+Nov 28 03:32:52 ip-10-0-1-51 sudo[4904]: pam_unix(sudo:session): session opened for user root(uid=0) by ec2-user(uid=1000)
+Nov 28 03:33:09 ip-10-0-1-51 sudo[4904]: pam_unix(sudo:session): session closed for user root
+Nov 28 03:33:37 ip-10-0-1-51 sudo[4910]: ec2-user : TTY=pts/0 ; PWD=/home/ec2-user ; USER=root ; COMMAND=/bin/dnf install -y ansible-core
+Nov 28 03:33:37 ip-10-0-1-51 sudo[4910]: pam_unix(sudo:session): session opened for user root(uid=0) by ec2-user(uid=1000)
+Nov 28 03:33:55 ip-10-0-1-51 sudo[4910]: pam_unix(sudo:session): session closed for user root
+Nov 28 03:35:04 ip-10-0-1-51 sudo[4918]: ec2-user : TTY=pts/0 ; PWD=/home/ec2-user ; USER=root ; COMMAND=/bin/dnf repolist
+Nov 28 03:35:04 ip-10-0-1-51 sudo[4918]: pam_unix(sudo:session): session opened for user root(uid=0) by ec2-user(uid=1000)
+Nov 28 03:35:05 ip-10-0-1-51 sudo[4918]: pam_unix(sudo:session): session closed for user root
+Nov 28 03:37:20 ip-10-0-1-51 sudo[4935]: ec2-user : TTY=pts/0 ; PWD=/home/ec2-user ; USER=root ; COMMAND=/bin/dnf install -y ansible
+Nov 28 03:37:20 ip-10-0-1-51 sudo[4935]: pam_unix(sudo:session): session opened for user root(uid=0) by ec2-user(uid=1000)
+Nov 28 03:37:36 ip-10-0-1-51 sudo[4935]: pam_unix(sudo:session): session closed for user root
+Nov 28 03:37:55 ip-10-0-1-51 sudo[4940]: ec2-user : TTY=pts/0 ; PWD=/home/ec2-user ; USER=root ; COMMAND=/bin/dnf install -y python3-pip
+Nov 28 03:37:55 ip-10-0-1-51 sudo[4940]: pam_unix(sudo:session): session opened for user root(uid=0) by ec2-user(uid=1000)
+Nov 28 03:38:12 ip-10-0-1-51 sudo[4940]: pam_unix(sudo:session): session closed for user root
+Nov 28 03:39:50 ip-10-0-1-51 sshd-session[4856]: Received disconnect from 138.89.63.208 port 63383:11: disconnected by user
+Nov 28 03:39:50 ip-10-0-1-51 sshd-session[4856]: Disconnected from user ec2-user 138.89.63.208 port 63383
+Nov 28 03:39:50 ip-10-0-1-51 sshd-session[4815]: pam_unix(sshd:session): session closed for user ec2-user
+Nov 28 03:40:46 ansiblecontroller polkitd[981]: Loading rules from directory /etc/polkit-1/rules.d
+Nov 28 03:40:46 ansiblecontroller polkitd[981]: Loading rules from directory /usr/share/polkit-1/rules.d
+Nov 28 03:40:46 ansiblecontroller polkitd[981]: Finished loading, compiling and executing 3 rules
+Nov 28 03:40:46 ansiblecontroller polkitd[981]: Acquired the name org.freedesktop.PolicyKit1 on the system bus
+Nov 28 03:40:47 ansiblecontroller sshd[1103]: Server listening on 0.0.0.0 port 22.
+Nov 28 03:40:47 ansiblecontroller sshd[1103]: Server listening on :: port 22.
+Nov 28 03:41:27 ansiblecontroller polkitd[979]: Loading rules from directory /etc/polkit-1/rules.d
+Nov 28 03:41:27 ansiblecontroller polkitd[979]: Loading rules from directory /usr/share/polkit-1/rules.d
+Nov 28 03:41:27 ansiblecontroller polkitd[979]: Finished loading, compiling and executing 3 rules
+Nov 28 03:41:27 ansiblecontroller polkitd[979]: Acquired the name org.freedesktop.PolicyKit1 on the system bus
+Nov 28 03:41:28 ansiblecontroller sshd[1101]: Server listening on 0.0.0.0 port 22.
+Nov 28 03:41:28 ansiblecontroller sshd[1101]: Server listening on :: port 22.
+Nov 28 03:42:09 ansiblecontroller sshd-session[2098]: Accepted publickey for ec2-user from 138.89.63.208 port 52631 ssh2: RSA SHA256:tA8gMEKYRwNbmdNSGn/iRnEhf/8Si4FvkiP3rnPnogo
+Nov 28 03:42:09 ansiblecontroller systemd[2102]: pam_unix(systemd-user:session): session opened for user ec2-user(uid=1000) by ec2-user(uid=0)
+Nov 28 03:42:09 ansiblecontroller sshd-session[2098]: pam_unix(sshd:session): session opened for user ec2-user(uid=1000) by ec2-user(uid=0)
+Nov 28 03:43:26 ansiblecontroller sudo[2154]: ec2-user : TTY=pts/0 ; PWD=/home/ec2-user ; USER=root ; COMMAND=/bin/dnf install -y ansible-core
+Nov 28 03:43:26 ansiblecontroller sudo[2154]: pam_unix(sudo:session): session opened for user root(uid=0) by ec2-user(uid=1000)
+Nov 28 03:44:26 ansiblecontroller sudo[2154]: pam_unix(sudo:session): session closed for user root
+Nov 28 03:44:45 ansiblecontroller sudo[14554]: ec2-user : TTY=pts/0 ; PWD=/home/ec2-user ; USER=root ; COMMAND=/bin/dnf install python3-pip -y
+Nov 28 03:44:45 ansiblecontroller sudo[14554]: pam_unix(sudo:session): session opened for user root(uid=0) by ec2-user(uid=1000)
+Nov 28 03:44:49 ansiblecontroller sudo[14554]: pam_unix(sudo:session): session closed for user root
+Nov 28 03:45:35 ansiblecontroller sshd-session[2116]: Received disconnect from 138.89.63.208 port 52631:11: disconnected by user
+Nov 28 03:45:35 ansiblecontroller sshd-session[2116]: Disconnected from user ec2-user 138.89.63.208 port 52631
+Nov 28 03:45:35 ansiblecontroller sshd-session[2098]: pam_unix(sshd:session): session closed for user ec2-user
+Nov 28 03:46:27 ansiblecontroller polkitd[988]: Loading rules from directory /etc/polkit-1/rules.d
+Nov 28 03:46:27 ansiblecontroller polkitd[988]: Loading rules from directory /usr/share/polkit-1/rules.d
+Nov 28 03:46:27 ansiblecontroller polkitd[988]: Finished loading, compiling and executing 3 rules
+Nov 28 03:46:27 ansiblecontroller polkitd[988]: Acquired the name org.freedesktop.PolicyKit1 on the system bus
+Nov 28 03:46:28 ansiblecontroller sshd[1110]: Server listening on 0.0.0.0 port 22.
+Nov 28 03:46:28 ansiblecontroller sshd[1110]: Server listening on :: port 22.
+Nov 28 03:47:15 ansiblecontroller polkitd[987]: Loading rules from directory /etc/polkit-1/rules.d
+Nov 28 03:47:15 ansiblecontroller polkitd[987]: Loading rules from directory /usr/share/polkit-1/rules.d
+Nov 28 03:47:15 ansiblecontroller polkitd[987]: Finished loading, compiling and executing 3 rules
+Nov 28 03:47:15 ansiblecontroller polkitd[987]: Acquired the name org.freedesktop.PolicyKit1 on the system bus
+Nov 28 03:47:16 ansiblecontroller sshd[1109]: Server listening on 0.0.0.0 port 22.
+Nov 28 03:47:16 ansiblecontroller sshd[1109]: Server listening on :: port 22.
+Nov 28 03:49:48 ansiblecontroller sshd-session[5467]: Accepted publickey for ec2-user from 138.89.63.208 port 63359 ssh2: RSA SHA256:tA8gMEKYRwNbmdNSGn/iRnEhf/8Si4FvkiP3rnPnogo
+Nov 28 03:49:48 ansiblecontroller systemd[5471]: pam_unix(systemd-user:session): session opened for user ec2-user(uid=1000) by ec2-user(uid=0)
+Nov 28 03:49:48 ansiblecontroller sshd-session[5467]: pam_unix(sshd:session): session opened for user ec2-user(uid=1000) by ec2-user(uid=0)
+Nov 28 03:51:16 ansiblecontroller sshd-session[5486]: Received disconnect from 138.89.63.208 port 63359:11: disconnected by user
+Nov 28 03:51:16 ansiblecontroller sshd-session[5486]: Disconnected from user ec2-user 138.89.63.208 port 63359
+Nov 28 03:51:16 ansiblecontroller sshd-session[5467]: pam_unix(sshd:session): session closed for user ec2-user
+Nov 28 13:14:07 ansiblecontroller polkitd[983]: Loading rules from directory /etc/polkit-1/rules.d
+Nov 28 13:14:07 ansiblecontroller polkitd[983]: Loading rules from directory /usr/share/polkit-1/rules.d
+Nov 28 13:14:07 ansiblecontroller polkitd[983]: Finished loading, compiling and executing 3 rules
+Nov 28 13:14:07 ansiblecontroller polkitd[983]: Acquired the name org.freedesktop.PolicyKit1 on the system bus
+Nov 28 13:14:08 ansiblecontroller sshd[1105]: Server listening on 0.0.0.0 port 22.
+Nov 28 13:14:08 ansiblecontroller sshd[1105]: Server listening on :: port 22.
+Nov 28 13:14:41 ansiblecontroller sshd-session[2115]: Accepted publickey for ec2-user from 138.89.63.208 port 53476 ssh2: RSA SHA256:tA8gMEKYRwNbmdNSGn/iRnEhf/8Si4FvkiP3rnPnogo
+Nov 28 13:14:41 ansiblecontroller systemd[2121]: pam_unix(systemd-user:session): session opened for user ec2-user(uid=1000) by ec2-user(uid=0)
+Nov 28 13:14:41 ansiblecontroller sshd-session[2115]: pam_unix(sshd:session): session opened for user ec2-user(uid=1000) by ec2-user(uid=0)
+Nov 28 19:13:11 ansiblecontroller sshd-session[2136]: Received disconnect from 138.89.63.208 port 53476:11: disconnected by user
+Nov 28 19:13:11 ansiblecontroller sshd-session[2136]: Disconnected from user ec2-user 138.89.63.208 port 53476
+Nov 28 19:13:11 ansiblecontroller sshd-session[2115]: pam_unix(sshd:session): session closed for user ec2-user
+Nov 29 05:23:52 ansiblecontroller polkitd[991]: Loading rules from directory /etc/polkit-1/rules.d
+Nov 29 05:23:52 ansiblecontroller polkitd[991]: Loading rules from directory /usr/share/polkit-1/rules.d
+Nov 29 05:23:52 ansiblecontroller polkitd[991]: Finished loading, compiling and executing 3 rules
+Nov 29 05:23:52 ansiblecontroller polkitd[991]: Acquired the name org.freedesktop.PolicyKit1 on the system bus
+Nov 29 05:23:52 ansiblecontroller sshd[1114]: Server listening on 0.0.0.0 port 22.
+Nov 29 05:23:52 ansiblecontroller sshd[1114]: Server listening on :: port 22.
+Nov 29 05:45:22 ansiblecontroller sshd-session[2192]: Accepted publickey for ec2-user from 138.89.63.208 port 49457 ssh2: RSA SHA256:tA8gMEKYRwNbmdNSGn/iRnEhf/8Si4FvkiP3rnPnogo
+Nov 29 05:45:22 ansiblecontroller systemd[2198]: pam_unix(systemd-user:session): session opened for user ec2-user(uid=1000) by ec2-user(uid=0)
+Nov 29 05:45:22 ansiblecontroller sshd-session[2192]: pam_unix(sshd:session): session opened for user ec2-user(uid=1000) by ec2-user(uid=0)
+Nov 29 05:47:44 ansiblecontroller sudo[2256]: ec2-user : TTY=pts/0 ; PWD=/home/ec2-user/b23_Deploying_Files ; USER=root ; COMMAND=/bin/yum install vim -y
+Nov 29 05:47:44 ansiblecontroller sudo[2256]: pam_unix(sudo:session): session opened for user root(uid=0) by ec2-user(uid=1000)
+Nov 29 05:47:54 ansiblecontroller sudo[2256]: pam_unix(sudo:session): session closed for user root
+Nov 29 05:50:17 ansiblecontroller sudo[2571]: ec2-user : TTY=pts/0 ; PWD=/home/ec2-user ; USER=root ; COMMAND=/bin/yum install git -y
+Nov 29 05:50:17 ansiblecontroller sudo[2571]: pam_unix(sudo:session): session opened for user root(uid=0) by ec2-user(uid=1000)
+Nov 29 05:50:24 ansiblecontroller sudo[2571]: pam_unix(sudo:session): session closed for user root
+Nov 29 07:12:39 ansiblecontroller sshd-session[2220]: Received disconnect from 138.89.63.208 port 49457:11: disconnected by user
+Nov 29 07:12:39 ansiblecontroller sshd-session[2220]: Disconnected from user ec2-user 138.89.63.208 port 49457
+Nov 29 07:12:39 ansiblecontroller sshd-session[2192]: pam_unix(sshd:session): session closed for user ec2-user
+Nov 29 07:13:55 ansiblecontroller polkitd[985]: Loading rules from directory /etc/polkit-1/rules.d
+Nov 29 07:13:55 ansiblecontroller polkitd[985]: Loading rules from directory /usr/share/polkit-1/rules.d
+Nov 29 07:13:55 ansiblecontroller polkitd[985]: Finished loading, compiling and executing 3 rules
+Nov 29 07:13:55 ansiblecontroller polkitd[985]: Acquired the name org.freedesktop.PolicyKit1 on the system bus
+Nov 29 07:13:55 ansiblecontroller sshd[1107]: Server listening on 0.0.0.0 port 22.
+Nov 29 07:13:55 ansiblecontroller sshd[1107]: Server listening on :: port 22.
+Nov 29 13:53:22 ansiblecontroller polkitd[986]: Loading rules from directory /etc/polkit-1/rules.d
+Nov 29 13:53:22 ansiblecontroller polkitd[986]: Loading rules from directory /usr/share/polkit-1/rules.d
+Nov 29 13:53:22 ansiblecontroller polkitd[986]: Finished loading, compiling and executing 3 rules
+Nov 29 13:53:22 ansiblecontroller polkitd[986]: Acquired the name org.freedesktop.PolicyKit1 on the system bus
+Nov 29 13:53:23 ansiblecontroller sshd[1108]: Server listening on 0.0.0.0 port 22.
+Nov 29 13:53:23 ansiblecontroller sshd[1108]: Server listening on :: port 22.
+Nov 29 13:56:02 ansiblecontroller sshd-session[2120]: Accepted publickey for ec2-user from 138.89.63.208 port 50270 ssh2: RSA SHA256:tA8gMEKYRwNbmdNSGn/iRnEhf/8Si4FvkiP3rnPnogo
+Nov 29 13:56:02 ansiblecontroller systemd[2124]: pam_unix(systemd-user:session): session opened for user ec2-user(uid=1000) by ec2-user(uid=0)
+Nov 29 13:56:02 ansiblecontroller sshd-session[2120]: pam_unix(sshd:session): session opened for user ec2-user(uid=1000) by ec2-user(uid=0)
+Nov 29 14:33:39 ansiblecontroller sudo[3290]: ec2-user : TTY=pts/0 ; PWD=/home/ec2-user/b23_Deploying_Files ; USER=root ; COMMAND=/bin/ansible-playbook -i a00_Inventory.ini a03_fetch_Module.yml
+Nov 29 14:33:39 ansiblecontroller sudo[3290]: pam_unix(sudo:session): session opened for user root(uid=0) by ec2-user(uid=1000)
+Nov 29 14:34:09 ansiblecontroller sudo[3290]: pam_unix(sudo:session): session closed for user root
+Nov 29 23:06:24 ansiblecontroller polkitd[987]: Loading rules from directory /etc/polkit-1/rules.d
+Nov 29 23:06:24 ansiblecontroller polkitd[987]: Loading rules from directory /usr/share/polkit-1/rules.d
+Nov 29 23:06:24 ansiblecontroller polkitd[987]: Finished loading, compiling and executing 3 rules
+Nov 29 23:06:24 ansiblecontroller polkitd[987]: Acquired the name org.freedesktop.PolicyKit1 on the system bus
+Nov 29 23:06:25 ansiblecontroller sshd[1109]: Server listening on 0.0.0.0 port 22.
+Nov 29 23:06:25 ansiblecontroller sshd[1109]: Server listening on :: port 22.
+Nov 29 23:09:24 ansiblecontroller sshd-session[2121]: Accepted publickey for ec2-user from 138.89.63.208 port 49901 ssh2: RSA SHA256:tA8gMEKYRwNbmdNSGn/iRnEhf/8Si4FvkiP3rnPnogo
+Nov 29 23:09:24 ansiblecontroller systemd[2125]: pam_unix(systemd-user:session): session opened for user ec2-user(uid=1000) by ec2-user(uid=0)
+Nov 29 23:09:24 ansiblecontroller sshd-session[2121]: pam_unix(sshd:session): session opened for user ec2-user(uid=1000) by ec2-user(uid=0)
+Nov 29 23:10:16 ansiblecontroller sudo[2176]: ec2-user : TTY=pts/0 ; PWD=/home/ec2-user/b23_Deploying_Files ; USER=root ; COMMAND=/bin/cat /var/log/secure
+Nov 29 23:10:16 ansiblecontroller sudo[2176]: pam_unix(sudo:session): session opened for user root(uid=0) by ec2-user(uid=1000)
+Nov 29 23:10:16 ansiblecontroller sudo[2176]: pam_unix(sudo:session): session closed for user root
+Nov 29 23:10:20 ansiblecontroller sudo[2180]: ec2-user : TTY=pts/0 ; PWD=/home/ec2-user/b23_Deploying_Files ; USER=root ; COMMAND=/bin/cat /var/log/secure
+Nov 29 23:10:20 ansiblecontroller sudo[2180]: pam_unix(sudo:session): session opened for user root(uid=0) by ec2-user(uid=1000)
+Nov 29 23:10:20 ansiblecontroller sudo[2180]: pam_unix(sudo:session): session closed for user root
