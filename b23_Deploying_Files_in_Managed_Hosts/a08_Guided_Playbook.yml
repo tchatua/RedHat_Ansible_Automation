@@ -10,25 +10,54 @@
 # 8. Add a text line to an existing file. 
 # 9. Add block of text to a file and read the file.
 
+# -----------------------------------------------------------------------------------------------------------
+# /var/log/secure is audit trail from your RHEL/Amazon Linux Ansible Controller EC2 instance. 
+# It shows authentication events, sudo commands, package installations, and SSH activity.
+# -----------------------------------------------------------------------------------------------------------
+
 - name: Guided Ansible Playbook
   hosts: dev
   become: true
   gather_facts: yes
+  vars:
+    cloud_init_log_file: /var/log/cloud-init.log # /var/log/auth.log
+    cloud_init_log_dest: secure_backups
+    # file_to_copy: /home/ec2-user/a16_Deploying_Files/a00_Inventory.ini # Full path
+    file_to_copy: a00_Inventory.ini  # Relative path
+    copying_file_dest: "/home/{{ ansible_user }}/{{ file_to_copy }}"
 
   tasks:
-    - name: Fetch the /var/log/secure log file from managed hosts to a centralized location on Ansible Server
+    - name: Fetch the /var/log/secure log file from managed hosts to a centralized location on Ansible Server #1
       ansible.builtin.fetch:
-        src: /var/log/cloud-init.log    # /var/log/auth.log 
-        dest: secure_backups
+        src:  "{{ cloud_init_log_file }}"    
+        dest: "{{ cloud_init_log_dest }}"
+        # flat: no
 
-    - name: Copy the file and set the attributes.
+    - name: Copy the file and set the attributes. #2
       ansible.builtin.copy:
-        # src: /home/ec2-user/a16_Deploying_Files/f02.sh
-        src: f02.sh
-        dest: /home/ec2-user
-        owner: ec2-user
-        group: '0600'
-        setype: samba_share_t
+        src: "{{ file_to_copy }}"
+        dest: "{{ copying_file_dest }}"
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        # mode: '0600'  # File permissions 
+        mode: u+rw,g-wx,o-rwx  # File permissions 
+        setype: samba_share_t # allows the Samba service (smbd) to access and share the file.
+
+    - name: Verify copied file exists #3
+      ansible.builtin.stat:
+        path: "{{ copying_file_dest }}"
+      register: copied_file  
+
+    - name: display file information #4  
+      ansible.builtin.debug:
+        msg:
+          - "File copied successfully"
+          - "Path: {{ copying_file_dest }}"
+          - "Size: {{copied_file.stat.size}} bytes"
+      when: copied_file.stat.exists    
+
+
+
 
     - name: Check the status of the file.
       ansible.builtin.command: ls -ltrZ /home/ec2-user/f02.sh
