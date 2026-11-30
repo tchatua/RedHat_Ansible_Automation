@@ -1,4 +1,9 @@
 ---
+# [ec2-user@ansiblecontroller b23_Deploying_Files]$ getenforce
+# Enforcing
+
+
+
 - name: Deploying Files To Managed Hosts
   hosts: dev        # run on all servers in the dev group
   become: true      # escalate to root
@@ -7,6 +12,6 @@
   tasks:
     - name: SELinux Context Change
       ansible.builtin.file:
-        path: /home/ec2-user/f01_New_File
+        path: "/home/{{ ansible_user }}/f01_New_File"
         setype: samba_share_t
 
