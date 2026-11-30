@@ -7,7 +7,7 @@
   tasks:
     - name: Add multiple line to a f01_New_File file
       ansible.builtin.blockinfile:
-        path: /home/ubuntu/f01_New_File
+        path: "/home/{{ ansible_user }}/f01_New_File"
         block: | 
           ansible ansibleclient01 -m setup -i a00_Inventory.ini
           ansible ansibleclient01 -m setup -i a00_Inventory.ini | less
